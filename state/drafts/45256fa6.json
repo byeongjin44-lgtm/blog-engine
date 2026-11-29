@@ -1,7 +1,7 @@
 {
   "id": "45256fa6",
   "site": "homerivet",
-  "status": "pending",
+  "status": "published",
   "created": "2026-11-29T03:58:03Z",
   "topic": {
     "title": "How much gravel for a 3x20 garden path?",
@@ -293,7 +293,8 @@
           }
         ]
       }
-    ]
+    ],
+    "published": "2026-11-29"
   },
   "review": {
     "title_ko": "정원 산책로에 필요한 자갈량은? 3x20 예시로 톤 단위 계산",
@@ -325,5 +326,7 @@
   "recovered_from": [],
   "cost_krw": 15,
   "api_calls": 6,
-  "telegram_message_id": 132
+  "telegram_message_id": 132,
+  "decided": "2026-11-29T04:42:26Z",
+  "published_file": "https://github.com/byeongjin44-lgtm/homerivettools/blob/main/content/blog/how-much-gravel-for-garden-path-3x20.json"
 }

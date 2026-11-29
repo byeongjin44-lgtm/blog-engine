@@ -1,7 +1,7 @@
 {
   "id": "cf9e1b3e",
   "site": "devrivet",
-  "status": "pending",
+  "status": "published",
   "created": "2026-11-29T03:56:55Z",
   "topic": {
     "title": "How to Validate a UUID String with a Regex",
@@ -176,7 +176,8 @@
         "text": "Usually not. Values from a well-tested library already match the format. Validation is most useful for input from users, clients and external systems."
       }
     ],
-    "relatedTool": "uuid-generator"
+    "relatedTool": "uuid-generator",
+    "published": "2026-11-29"
   },
   "review": {
     "title_ko": "정규식으로 UUID 문자열 검증하기: 형식 및 버전 확인",
@@ -197,5 +198,7 @@
   "recovered_from": [],
   "cost_krw": 7,
   "api_calls": 2,
-  "telegram_message_id": 131
+  "telegram_message_id": 131,
+  "decided": "2026-11-29T04:42:23Z",
+  "published_file": "https://github.com/byeongjin44-lgtm/devrivet/blob/master/content/blog/validate-uuid-regex.json"
 }
