@@ -1,0 +1,329 @@
+{
+  "id": "45256fa6",
+  "site": "homerivet",
+  "status": "pending",
+  "created": "2026-11-29T03:58:03Z",
+  "topic": {
+    "title": "How much gravel for a 3x20 garden path?",
+    "keyword": "how much gravel for a garden path",
+    "related_tool": "gravel-calculator",
+    "calculations": [
+      {
+        "calculator": "gravel-calculator",
+        "input": {
+          "lengthFt": 20,
+          "widthFt": 3,
+          "depthIn": 3
+        }
+      }
+    ]
+  },
+  "post": {
+    "slug": "how-much-gravel-for-garden-path-3x20",
+    "title": "How Much Gravel for a Garden Path? 3x20 Example in Tons",
+    "description": "A 3 ft by 20 ft garden path 3 inches deep needs 0.56 cu yd of gravel, or 0.78 tons at the 1.4 tons per cubic yard default. Here is how to work out yours.",
+    "body": [
+      {
+        "type": "p",
+        "text": "A 3 ft wide, 20 ft long garden path laid 3 inches deep needs 0.56 cu yd of gravel, which comes to 0.78 tons at the calculator's default of 1.4 tons per cubic yard. Your path will differ, so run your own measurements through the [Gravel & Sand Calculator](/gravel-calculator) and use the weight your supplier lists for the stone you plan to buy."
+      },
+      {
+        "type": "p",
+        "text": "This post walks through the example step by step so you can apply the same method to any path, bed or small area."
+      },
+      {
+        "type": "h2",
+        "text": "The inputs for this example"
+      },
+      {
+        "type": "p",
+        "text": "The example uses three measurements and one material figure:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Length: 20 ft",
+          "Width: 3 ft",
+          "Depth: 3 in",
+          "Weight per cubic yard: 1.4 tons"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The length and width are the size of the path as seen from above. The depth is how thick the gravel layer will be once it is spread. The weight per cubic yard is the one number you cannot measure yourself. It depends on the stone, so get it from your supplier."
+      },
+      {
+        "type": "h2",
+        "text": "Step 1: Find the area"
+      },
+      {
+        "type": "p",
+        "text": "Multiply the length by the width. A 20 ft path that is 3 ft wide covers 60 sq ft. Every later step starts from that number."
+      },
+      {
+        "type": "h2",
+        "text": "Step 2: Find the volume in cubic feet"
+      },
+      {
+        "type": "p",
+        "text": "Gravel is measured by volume, so the depth has to be converted to feet before you multiply. Divide the depth in inches by 12, then multiply the area by that result."
+      },
+      {
+        "type": "p",
+        "text": "For this path, 60 sq ft at 3 inches deep gives 15 cu ft. Use that figure if you are comparing with bagged gravel or with a supplier who quotes cubic feet."
+      },
+      {
+        "type": "h2",
+        "text": "Step 3: Convert cubic feet to cubic yards"
+      },
+      {
+        "type": "p",
+        "text": "Bulk gravel is often quoted by the cubic yard. One cubic yard is 27 cubic feet, so divide the cubic feet by 27."
+      },
+      {
+        "type": "p",
+        "text": "The 15 cu ft in this example works out to 0.56 cu yd. That is the volume to ask for when you order in bulk."
+      },
+      {
+        "type": "p",
+        "text": "The calculator uses a shortcut that gives the same answer. It multiplies the area in square feet by the depth in inches and divides by 324, because one cubic yard covers 324 sq ft at one inch deep."
+      },
+      {
+        "type": "h2",
+        "text": "Step 4: Convert cubic yards to tons"
+      },
+      {
+        "type": "p",
+        "text": "If your supplier prices gravel by the ton, multiply the cubic yards by the weight of one cubic yard of your stone."
+      },
+      {
+        "type": "p",
+        "text": "With 0.56 cu yd and a weight of 1.4 tons per cubic yard, the result is 0.78 tons. This is the figure to give the yard when you ask for a delivery."
+      },
+      {
+        "type": "p",
+        "text": "The 1.4 tons is the calculator's default. It is a starting point, not a fixed value for every gravel. Ask your supplier for the weight listed on their material sheet for the stone you are buying, and enter that value in the calculator instead."
+      },
+      {
+        "type": "p",
+        "text": "For more on this step, see [Cubic Yards to Tons: How Much Gravel Weighs Per Cubic Yard](/blog/cubic-yards-to-tons-gravel)."
+      },
+      {
+        "type": "h2",
+        "text": "Why the weight per cubic yard matters"
+      },
+      {
+        "type": "p",
+        "text": "Different gravels can fill the same cubic yard and still weigh different amounts. Crushed stone, pea gravel and river rock vary in density, so the default weight may be too high or too low for your stone. Any error in the weight carries straight through to the tonnage."
+      },
+      {
+        "type": "p",
+        "text": "Check the weight on the supplier's sheet before you order. Ordering by the ton when you planned by the cubic yard, or the reverse, is an easy mistake to make."
+      },
+      {
+        "type": "h2",
+        "text": "Check the product label and your own measurements"
+      },
+      {
+        "type": "p",
+        "text": "If you buy gravel in bags, the label lists a coverage or yield, usually in cubic feet per bag. Use the number printed on your bag, because products differ. Divide the 15 cu ft from this example by that yield, then round up to get the number of bags."
+      },
+      {
+        "type": "p",
+        "text": "Measure your own path rather than using the example. Measure the length along the center line, measure the width at a few points, and use the depth you actually plan to spread. Then enter those numbers in the [Gravel & Sand Calculator](/gravel-calculator)."
+      },
+      {
+        "type": "h2",
+        "text": "Rounding and irregular shapes"
+      },
+      {
+        "type": "p",
+        "text": "Round up when you order. A small shortfall can mean a second delivery, so a little extra stone is usually the safer choice. The calculator rounds up for the same reason."
+      },
+      {
+        "type": "p",
+        "text": "If your path curves or has an irregular shape, split it into simple rectangles, work out each one, and add the results together. The [Square Footage Calculator](/square-footage-calculator) can help with the area of triangles and circles."
+      },
+      {
+        "type": "p",
+        "text": "For other gravel projects, see [How Much Pea Gravel for a 10x10 Area? Tons and Cubic Yards](/blog/how-much-pea-gravel-for-10x10-area) and [How Much Gravel for a Shed Base? 12x12 Example in Tons](/blog/how-much-gravel-for-shed-base-12x12)."
+      },
+      {
+        "type": "h2",
+        "text": "FAQ"
+      },
+      {
+        "type": "h3",
+        "text": "Can I use the same method for a path that is not 3 inches deep?"
+      },
+      {
+        "type": "p",
+        "text": "Yes. Enter your own depth in inches and the volume scales with it. A deeper layer needs proportionally more gravel, so use the calculator with your depth to get the exact figure."
+      },
+      {
+        "type": "h3",
+        "text": "How do I find my supplier's weight per cubic yard?"
+      },
+      {
+        "type": "p",
+        "text": "Ask the supplier for the weight listed on their product sheet for the specific stone you are buying. If they give a range, ask which value they use on delivery tickets."
+      },
+      {
+        "type": "h3",
+        "text": "Should I order extra gravel for a garden path?"
+      },
+      {
+        "type": "p",
+        "text": "Rounding up is a sensible habit. Use the calculator result as your base figure and round up to the next unit the supplier sells, such as a bag or a partial load."
+      },
+      {
+        "type": "h3",
+        "text": "Is 1.4 tons per cubic yard always correct?"
+      },
+      {
+        "type": "p",
+        "text": "No. It is the calculator's default, not a fixed value for every gravel. Replace it with the figure from your supplier whenever you have one."
+      }
+    ],
+    "relatedTool": "gravel-calculator",
+    "sources": [
+      {
+        "title": "Mulch Pros: Material weight and coverage",
+        "url": "https://mulchpros.com/material-weight-and-coverage/"
+      }
+    ],
+    "calculations": [
+      {
+        "calculator": "gravel-calculator",
+        "input": {
+          "lengthFt": 20,
+          "widthFt": 3,
+          "depthIn": 3
+        }
+      }
+    ],
+    "_calc_results": [
+      {
+        "calculator": "gravel-calculator",
+        "input": {
+          "lengthFt": 20,
+          "widthFt": 3,
+          "depthIn": 3
+        },
+        "results": [
+          {
+            "key": "tons",
+            "label": "Weight",
+            "value": 0.78,
+            "unit": "tons",
+            "digits": 2,
+            "primary": true,
+            "number": "0.78",
+            "display": "0.78 tons"
+          },
+          {
+            "key": "cuYd",
+            "label": "Volume",
+            "value": 0.56,
+            "unit": "cu yd",
+            "digits": 2,
+            "primary": true,
+            "number": "0.56",
+            "display": "0.56 cu yd"
+          },
+          {
+            "key": "cuFt",
+            "label": "Volume",
+            "value": 15,
+            "unit": "cu ft",
+            "digits": 1,
+            "primary": false,
+            "number": "15",
+            "display": "15 cu ft"
+          },
+          {
+            "key": "areaSqFt",
+            "label": "Area",
+            "value": 60,
+            "unit": "sq ft",
+            "digits": 1,
+            "primary": false,
+            "number": "60",
+            "display": "60 sq ft"
+          }
+        ]
+      }
+    ],
+    "_calc_fields": [
+      {
+        "calculator": "gravel-calculator",
+        "fields": [
+          {
+            "kind": "number",
+            "key": "lengthFt",
+            "label": "Length",
+            "unit": "ft",
+            "default": 20,
+            "step": 0.5
+          },
+          {
+            "kind": "number",
+            "key": "widthFt",
+            "label": "Width",
+            "unit": "ft",
+            "default": 10,
+            "step": 0.5
+          },
+          {
+            "kind": "number",
+            "key": "depthIn",
+            "label": "Depth",
+            "unit": "in",
+            "default": 3,
+            "step": 0.5
+          },
+          {
+            "kind": "number",
+            "key": "tonsPerCuYd",
+            "label": "Weight per cubic yard",
+            "unit": "tons",
+            "default": 1.4,
+            "step": 0.05,
+            "help": "Ask your supplier for the weight of the exact material."
+          }
+        ]
+      }
+    ]
+  },
+  "review": {
+    "title_ko": "정원 산책로에 필요한 자갈량은? 3x20 예시로 톤 단위 계산",
+    "summary_ko": [
+      "3ft x 20ft, 깊이 3인치 산책로에는 자갈 0.56 cu yd가 필요하며, 계산기 기본값 1.4 톤/cu yd 기준으로 0.78 톤입니다.",
+      "이 예시의 입력값은 길이 20ft, 너비 3ft, 깊이 3인치, 자갈 무게 1.4톤/cu yd입니다.",
+      "1단계: 면적은 길이 x 너비로 60 sq ft입니다.",
+      "2단계: 깊이를 인치에서 12로 나눠 피트로 바꾼 뒤 면적에 곱해 15 cu ft를 구합니다.",
+      "3단계: 15 cu ft를 27로 나눠 0.56 cu yd로 환산합니다. 계산기는 면적 x 깊이(인치) / 324 방식을 씁니다.",
+      "4단계: 0.56 cu yd에 자갈 무게를 곱해 톤을 구하고, 1.4톤은 기본값일 뿐이므로 공급업체 자료의 무게를 입력하라고 안내합니다.",
+      "무게 차이, 포장재 표기 기준 봉지 수 계산, 불규칙한 모양의 분할 측정, 올림 주문, 자주 묻는 질문을 다룹니다."
+    ],
+    "issues": [
+      {
+        "severity": "high",
+        "ko": "\"One cubic yard covers 324 sq ft at one inch deep\"과 \"divide the cubic feet by 27\"에 쓰인 324와 27은 계산기 결과가 아니라 글쓴이가 직접 넣은 수치입니다. 두 값 모두 정확한 환산 상수이지만, 계산기 결과에서 나온 값이 아니므로 허용 목록 밖의 수치로 표시합니다.",
+        "en": "The constants 324 (sq ft per cu yd at 1 in deep) and 27 (cu ft per cu yd) are not calculator inputs or results. They are correct conversion facts, but they are figures the writer introduced rather than outputs of the calculator, so they should be flagged under the quantity rule. Consider stating them as general unit conversions and confirming they match the calculator's internal constants."
+      }
+    ],
+    "verdict": "fix",
+    "applied": [
+      "\"Suppliers list many gravels at about 2,600 to 2,800 lb per cubic yard\" 부분의 2,600~2,800 lb 범위는 계산기 결과에 없는 수치이며 출처 없이 작성자가 추정한 값입니다.",
+      "\"The 1.4 tons used here is the calculator default, equal to 2,800 lb.\" 부분의 2,800 lb 환산값은 계산기 결과가 아닌 작성자가 계산한 수치입니다.",
+      "\"Sources\"에 Mulch Pros 자료가 등록되어 있지만 본문에서 이 출처를 인용하거나 참조하는 문장이 없습니다. 무게/커버리지 근거로 쓰였다면 본문에 명시하는 것이 좋습니다."
+    ],
+    "word_count": 940
+  },
+  "model": "claude-haiku-5-5",
+  "recovered_from": [],
+  "cost_krw": 15,
+  "api_calls": 6,
+  "telegram_message_id": 132
+}

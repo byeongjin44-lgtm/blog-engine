@@ -1,0 +1,201 @@
+{
+  "id": "cf9e1b3e",
+  "site": "devrivet",
+  "status": "pending",
+  "created": "2026-11-29T03:56:55Z",
+  "topic": {
+    "title": "How to Validate a UUID String with a Regex",
+    "keyword": "validate uuid regex",
+    "related_tool": "uuid-generator"
+  },
+  "post": {
+    "slug": "validate-uuid-regex",
+    "title": "Validate a UUID String with a Regex: Format and Version Check",
+    "description": "Use this regex to validate a UUID string's 8-4-4-4-12 format, with optional version and variant checks. Includes JavaScript and Python examples and common pitfalls.",
+    "body": [
+      {
+        "type": "p",
+        "text": "To validate a UUID string with a regex, check the 8-4-4-4-12 hexadecimal layout. This pattern matches any well-formed UUID string: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i. To also check the RFC 4122 version and variant bits, use the stricter pattern shown below."
+      },
+      {
+        "type": "p",
+        "text": "If you want to generate a UUID to test your validation, the [UUID Generator](/uuid-generator) can produce v4 and v7 values, and its validate mode checks a pasted string against the same rules. Use it to confirm your regex accepts what you expect."
+      },
+      {
+        "type": "h2",
+        "text": "The basic format regex"
+      },
+      {
+        "type": "p",
+        "text": "A UUID is 32 hexadecimal digits split into five groups with hyphens: 8, 4, 4, 4 and 12 characters. The regex needs to match exactly that shape and nothing else."
+      },
+      {
+        "type": "code",
+        "lang": "javascript",
+        "text": "const UUID_FORMAT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;\n\nUUID_FORMAT.test('550e8400-e29b-41d4-a716-446655440000'); // true\nUUID_FORMAT.test('550E8400-E29B-41D4-A716-446655440000'); // true (case-insensitive)\nUUID_FORMAT.test('550e8400e29b41d4a716446655440000');      // false (no hyphens)\nUUID_FORMAT.test('{550e8400-e29b-41d4-a716-446655440000}'); // false (braces)"
+      },
+      {
+        "type": "p",
+        "text": "The anchors ^ and $ matter. Without them, the pattern matches a UUID found anywhere inside a longer string, such as a path segment with extra characters around it. The i flag accepts uppercase hex, which is correct because UUIDs are case-insensitive. If your system stores UUIDs in one case, normalize with toLowerCase() before comparing."
+      },
+      {
+        "type": "h2",
+        "text": "Checking the version and variant bits"
+      },
+      {
+        "type": "p",
+        "text": "RFC 4122 and its successor RFC 9562 put two fields inside the UUID that a format check ignores. The first hex digit of the third group is the version. The first hex digit of the fourth group is the variant, and for RFC UUIDs it must be 8, 9, a or b."
+      },
+      {
+        "type": "p",
+        "text": "This stricter pattern accepts versions 1 through 8 and the RFC variant:"
+      },
+      {
+        "type": "code",
+        "lang": "javascript",
+        "text": "const UUID_STRICT = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;\n\nUUID_STRICT.test('550e8400-e29b-41d4-a716-446655440000'); // true (version 4, variant a)\nUUID_STRICT.test('550e8400-e29b-01d4-a716-446655440000'); // false (version 0)"
+      },
+      {
+        "type": "p",
+        "text": "The second string has the right shape but its version nibble is 0. That is not a defined UUID version, so the strict pattern rejects it while the format pattern accepts it. This is the case a basic check misses."
+      },
+      {
+        "type": "p",
+        "text": "Two special values need a decision from you. The nil UUID 00000000-0000-0000-0000-000000000000 and the max UUID ffffffff-ffff-ffff-ffff-ffffffffffff both pass the format check. The strict pattern rejects both because their version nibble is 0 or f. Some systems use the nil UUID as a sentinel, so allow it explicitly if you need to:"
+      },
+      {
+        "type": "code",
+        "lang": "javascript",
+        "text": "function isValidUuid(value, { allowNil = false } = {}) {\n  if (allowNil && value === '00000000-0000-0000-0000-000000000000') return true;\n  return UUID_STRICT.test(value);\n}"
+      },
+      {
+        "type": "h2",
+        "text": "Python"
+      },
+      {
+        "type": "p",
+        "text": "In Python, use re.fullmatch so the pattern must cover the whole string. Plain re.match only anchors the start, and $ also matches just before a trailing newline, which can let a bad value through."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "text": "import re\n\nUUID_STRICT = re.compile(\n    r'[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}',\n    re.IGNORECASE,\n)\n\ndef is_valid_uuid(value: str) -> bool:\n    return UUID_STRICT.fullmatch(value) is not None\n\nprint(is_valid_uuid('550e8400-e29b-41d4-a716-446655440000'))  # True\nprint(is_valid_uuid('550e8400-e29b-01d4-a716-446655440000'))  # False\nprint(is_valid_uuid('550e8400-e29b-41d4-a716-446655440000\\n'))  # False"
+      },
+      {
+        "type": "p",
+        "text": "If you only need to know whether a string is a UUID and do not care about the version, Python's standard library offers uuid.UUID(value), which raises ValueError for malformed input. It accepts several input forms, though, so read the next section before relying on it for strict validation."
+      },
+      {
+        "type": "h2",
+        "text": "Format validation vs. proving a UUID was generated"
+      },
+      {
+        "type": "p",
+        "text": "A regex answers one question: does this string look like a UUID? It cannot tell you whether a real generator produced it. Anyone can type a string that passes the pattern, and a passing check does not mean the value is unique, random or issued by your system."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Format validation: the string has the right shape, hex characters and, with the strict pattern, a valid version and variant. This is cheap and safe to run on any input.",
+          "Generation check: the value came from a trusted source, such as your database or an authenticated API. Validation cannot establish this from the string alone.",
+          "Structural check for v7: UUID v7 starts with a 48-bit Unix millisecond timestamp, so you can decode that part and check that it falls in a plausible range. See [UUID v4 vs v7](/blog/uuid-v4-vs-v7-which-to-use) for the layout.",
+          "No structural check for v4: a v4 UUID carries 122 random bits and no recognizable pattern beyond the version and variant fields. If a v4 value passes the strict regex, that is all you can learn from the string."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In practice, validate UUIDs at the boundary of your system, such as a request parameter or a file import, to reject malformed input early. Then rely on your database's primary key or unique constraint to enforce uniqueness, and on your own generation code to produce the value. Do not treat a regex match as authorization or proof of origin."
+      },
+      {
+        "type": "h2",
+        "text": "Common pitfalls"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Forgetting the anchors. Without ^ and $, a longer string containing a UUID will pass.",
+          "Using the format pattern when you need the version check. The version digit is easy to get wrong in hand-written test data.",
+          "Rejecting uppercase. RFC UUIDs are case-insensitive, so use the i flag or lowercase the input first.",
+          "Accepting braces or the urn:uuid: prefix without meaning to. These forms are sometimes used in Windows and COM contexts. Strip them first if you need to accept them, and document it.",
+          "Using $ in Python without fullmatch. A trailing newline can pass a pattern that looks correct. Use re.fullmatch or \\Z.",
+          "Assuming a valid pattern means a valid record. Check existence in your database when that matters."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For background on why UUIDs are unlikely to collide in practice, see [Are UUIDs Really Unique?](/blog/uuid-collision-probability-explained). This post focuses on checking the string itself."
+      },
+      {
+        "type": "h2",
+        "text": "Quick reference"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Format only: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ with case-insensitive matching.",
+          "Strict RFC: third group starts with [1-8], fourth group starts with [89ab].",
+          "Nil and max UUIDs fail the strict check. Allow them explicitly if your data uses them.",
+          "Python: use re.fullmatch, not re.match with a trailing $.",
+          "A passing regex proves shape, not origin."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "FAQ"
+      },
+      {
+        "type": "h3",
+        "text": "Should I use the strict or the format-only regex?"
+      },
+      {
+        "type": "p",
+        "text": "Use the strict pattern if you accept only RFC-compliant UUIDs, which is the usual case for new systems. Use the format-only pattern if you need to accept legacy or non-standard values that use other version digits."
+      },
+      {
+        "type": "h3",
+        "text": "Does a regex check whether a UUID is unique?"
+      },
+      {
+        "type": "p",
+        "text": "No. A regex only checks the string's shape. Uniqueness is enforced by a unique index or constraint in your database."
+      },
+      {
+        "type": "h3",
+        "text": "Can I validate a UUID in SQL?"
+      },
+      {
+        "type": "p",
+        "text": "Many databases have a native UUID type that rejects malformed values on insert. If you store UUIDs as text, you can use your database's regex operator, but the exact syntax differs by engine, so test it against your version."
+      },
+      {
+        "type": "h3",
+        "text": "Do I need to validate UUIDs I generate myself?"
+      },
+      {
+        "type": "p",
+        "text": "Usually not. Values from a well-tested library already match the format. Validation is most useful for input from users, clients and external systems."
+      }
+    ],
+    "relatedTool": "uuid-generator"
+  },
+  "review": {
+    "title_ko": "정규식으로 UUID 문자열 검증하기: 형식 및 버전 확인",
+    "summary_ko": [
+      "UUID 문자열의 8-4-4-4-12 16진수 형식을 정규식으로 확인하는 방법을 설명합니다. 기본 형식 패턴과 RFC 4122/9562 버전·변형 비트를 확인하는 엄격한 패턴을 함께 제시합니다.",
+      "JavaScript 예제에서 대소문자 무시(i 플래그), 하이픈·중괄호 거부, 버전 0 거부를 보여주고, 앵커(^, $)의 필요성을 설명합니다.",
+      "nil UUID(00000000-...)와 max UUID(ffffffff-...)는 엄격한 패턴에서 거부되므로, 필요하면 allowNil 옵션으로 명시적으로 허용하는 함수를 제공합니다.",
+      "Python에서는 re.fullmatch를 사용해야 하며, $가 끝의 개행 문자 앞에서도 매치되는 문제를 피하라고 설명합니다.",
+      "정규식 검증은 형식만 확인하며, 실제로 생성된 값인지나 고유성, 권한은 증명하지 못한다고 강조합니다. v7의 타임스탬프 구조 확인과 v4의 구조 부재도 다룹니다.",
+      "흔한 실수 목록과 빠른 참조, 자주 묻는 질문(엄격 vs 형식 전용, 고유성, SQL 검증, 자체 생성 값 검증 필요성)으로 마무리합니다."
+    ],
+    "issues": [],
+    "verdict": "ok",
+    "applied": [],
+    "word_count": 1170
+  },
+  "model": "claude-haiku-5-5",
+  "recovered_from": [],
+  "cost_krw": 7,
+  "api_calls": 2,
+  "telegram_message_id": 131
+}
