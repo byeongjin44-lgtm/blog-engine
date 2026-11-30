@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Multi-site blog automation engine. Each day it drafts posts with the Claude API, sends a Korean
+Multi-site blog automation engine. Three days a week (Mon/Wed/Fri) it drafts posts with the Claude API, sends a Korean
 summary to Telegram with Approve / Reject buttons, and publishes approved posts to the site.
 The owner does not read English: the Korean summary and review are how posts get approved.
 
@@ -15,7 +15,13 @@ The owner does not read English: the Korean summary and review are how posts get
     the workflows check that repo out) so every number in a post comes from code, never from the AI
   - `publishers.py` delivery (`github_files` commits into the site repo)
   - `topics.py` topic queue: hand-written `topics.toml` first, then topics the engine proposes itself
-    (`state/topics/<id>.json`) when fewer than 7 remain
+    (`state/topics/<id>.json`) when fewer than 7 remain. Topic rules (2026-11-30, both for queued and proposed
+    topics): size-only topics (a dimension like `14x16` or `400 sq ft` in the title/keyword; product sizes such as
+    `12x24 tile` are fine) and topics similar (`SIMILAR_AT`) to a live, removed or already drafted post are
+    skipped — never deleted — and listed in `state/skipped/<id>.json` and the workflow log. Locked by ``tests/test_topics.py``
+  - `sitecontent.py` reads the site repo checkout (`vendor/<repo>`: `content/blog` titles/slugs and slugs removed
+    in `public/_redirects`) for the duplicate check; a new post may not reuse any of those slugs. Best-effort:
+    a missing checkout only prints a warning
   - `indexnow.py` announces published posts to Bing & co. once live (`python -m engine notify`, hourly in
     `poll.yml`); best-effort, never fails a workflow. The site serves the key at `/<indexnow_key>.txt`
   - `pinterest.py` sends "[핀터레스트]" pin drafts to Telegram (image + title/description/link to copy, Korean
@@ -27,8 +33,10 @@ The owner does not read English: the Korean summary and review are how posts get
 - `sites/<id>/` — one folder per site. Adding a site = adding a folder; no engine change unless it
   needs a new format or publisher.
 - `state/drafts/<id>.json` — one file per draft (`pending | published | rejected`), committed by the workflows.
-- `.github/workflows/` — `draft.yml` (daily; after drafting it runs `engine listen` for up to 4 h so
-  button presses are handled within seconds — GitHub's cron is best-effort and can be hours late),
+- `.github/workflows/` — `draft.yml` (Mon/Wed/Fri 08:47 KST, i.e. `47 23 * * 0,2,4` UTC — 3 posts a week per site;
+  checks out homerivettools and devrivet into `vendor/`; after drafting it runs `engine listen` for up to 4 h so
+  button presses are handled within seconds — GitHub's cron is best-effort and can be hours late; switched off in
+  GitHub since 2026-11-30 until the owner resumes posting),
   `poll.yml` (hourly fallback — in practice GitHub runs it only ~3 times a day — plus an evening wait at 18:37 KST
   that listens up to 340 min while drafts are pending, taking over after a still-listening draft run), `test.yml`.
   Don't turn `listen` into a 24/7 loop: Actions is not a server.

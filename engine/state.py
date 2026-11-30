@@ -93,3 +93,11 @@ def recently_failed_topics(site_id: str, days: int = 14, state_dir: Path = STATE
         return set()
     cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return {e["title"] for e in json.loads(path.read_text(encoding="utf-8")) if e["at"] >= cutoff}
+
+
+def save_skipped_topics(site_id: str, entries: list[dict], state_dir: Path = STATE_DIR) -> None:
+    """Topics currently skipped by the topic rules (engine/topics.py), with the reason. Rewritten on every
+    draft run; topics are never deleted from the queue, this is only the record of what was skipped and why."""
+    d = state_dir / "skipped"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{site_id}.json").write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

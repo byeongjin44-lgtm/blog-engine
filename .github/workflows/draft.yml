@@ -2,7 +2,8 @@ name: Draft posts
 
 on:
   schedule:
-    - cron: "47 23 * * *" # 08:47 KST every day
+    # 3 posts a week per site (owner plan 2026-11-30): Mon/Wed/Fri 08:47 KST = Sun/Tue/Thu 23:47 UTC.
+    - cron: "47 23 * * 0,2,4"
   workflow_dispatch:
     inputs:
       site:
@@ -38,6 +39,15 @@ jobs:
         with:
           repository: byeongjin44-lgtm/homerivettools
           path: vendor/homerivettools
+          persist-credentials: false
+      # Read-only copy of DevRivet so the engine can skip topics/slugs the site already has or removed
+      # (engine/sitecontent.py). Best-effort: if this fails, drafting still runs and only warns.
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: byeongjin44-lgtm/devrivet
+          ref: master
+          path: vendor/devrivet
           persist-credentials: false
       - name: Draft
         env:

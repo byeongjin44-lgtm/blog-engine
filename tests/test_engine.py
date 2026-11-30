@@ -14,6 +14,20 @@ from engine.telegram import Telegram
 SITE = load_site("devrivet")
 
 
+def setUpModule():
+    # Hermetic: never read a real site checkout in vendor/ (engine/sitecontent.py); tests that need site
+    # content pass it in or point VENDOR_DIR at a temporary folder themselves.
+    from engine import sitecontent
+    global _OLD_VENDOR
+    _OLD_VENDOR = sitecontent.VENDOR_DIR
+    sitecontent.VENDOR_DIR = Path(tempfile.mkdtemp())
+
+
+def tearDownModule():
+    from engine import sitecontent
+    sitecontent.VENDOR_DIR = _OLD_VENDOR
+
+
 def make_post(slug="cron-every-monday", words=800, link=True, extra=None):
     filler = " ".join(["word"] * (words - 40))
     body = [
@@ -296,8 +310,10 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(state.recently_failed_topics("devrivet", state_dir=self.tmp), set())
 
     def test_extra_drafts_beyond_daily_quota(self):
-        # The first two queued topics are both cron topics, which make_post() fits.
-        llm = FakeLLM([make_post(), make_post(slug="cron-every-monday-2")], [OK_REVIEW, OK_REVIEW])
+        # The first two queued topics are both cron topics, which make_post() fits. The first post carries its
+        # topic's title (a post titled like the second topic would make that topic a duplicate, see tests/test_topics.py).
+        first = {**make_post(), "title": SITE.topics[0].title}
+        llm = FakeLLM([first, make_post(slug="cron-every-monday-2")], [OK_REVIEW, OK_REVIEW])
         run_draft(["devrivet"], state_dir=self.tmp, telegram=FakeTelegram(), llm_transport=llm, github_transport=FakeGitHub(), extra=1)
         self.assertEqual(len(state.all_drafts(self.tmp)), 2)
 

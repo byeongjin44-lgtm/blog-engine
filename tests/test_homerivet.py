@@ -14,6 +14,20 @@ from tests.test_engine import FakeGitHub, FakeLLM, FakeTelegram
 
 SITE = load_site("homerivet")
 
+
+def setUpModule():
+    # Hermetic: never read a real site checkout in vendor/ (engine/sitecontent.py); tests that need site
+    # content pass it in or point VENDOR_DIR at a temporary folder themselves.
+    from engine import sitecontent
+    global _OLD_VENDOR
+    _OLD_VENDOR = sitecontent.VENDOR_DIR
+    sitecontent.VENDOR_DIR = Path(tempfile.mkdtemp())
+
+
+def tearDownModule():
+    from engine import sitecontent
+    sitecontent.VENDOR_DIR = _OLD_VENDOR
+
 FIELDS = [{"calculator": "paint-calculator", "fields": [
     {"kind": "number", "key": "lengthFt", "label": "Room length", "unit": "ft", "default": 12},
     {"kind": "number", "key": "widthFt", "label": "Room width", "unit": "ft", "default": 15},
@@ -116,6 +130,17 @@ class FormatTests(unittest.TestCase):
         post = finalized(make_post(extra=[{"type": "p", "text": "A bigger room needs 4.75 gallons."}]))
         self.assertTrue(any("4.75" in e for e in validate_homerivet(post, SITE, set())))
 
+    def test_fractional_amount_in_words_is_rejected(self):
+        for phrase in ["the extra inch adds about a ton and a half", "you need half a gallon more",
+                       "plan on one gallon and a half", "about three quarters of a ton",
+                       "one and a half tons", "two and a half bags", "a half ton", "a quarter ton",
+                       "three-quarters of a ton", "1½ tons", "1 1/2 tons"]:
+            post = finalized(make_post(extra=[{"type": "p", "text": f"Note: {phrase} to the order."}]))
+            self.assertTrue(any("calculator did not give" in e for e in validate_homerivet(post, SITE, set())), phrase)
+        ok = finalized(make_post(extra=[{"type": "p", "text": "Does a room need one gallon or two? Half the time it is two coats. "
+                                                      "Buy a half-gallon can. Mark a third of the yard, then add half an inch."}]))
+        self.assertEqual(validate_homerivet(ok, SITE, set()), [])
+
     def test_forbidden_topic_manufacturer_note_and_external_links(self):
         post = finalized(make_post(extra=[{"type": "p", "text": "Turn off the circuit breaker. See [this](https://example.com)."}]))
         errors = validate_homerivet(post, SITE, set())
@@ -156,8 +181,10 @@ class FlowTests(unittest.TestCase):
         from dataclasses import replace
         import engine.cli as cli
 
-        # Put the 12x12 paint topic first: the real topics.toml order changes (priority block).
+        # Put the 12x12 paint topic first: the real topics.toml order changes (priority block). Its title is
+        # size-only (skipped by the topic rules since 2026-11-30), so it runs here under a non-size title.
         paint = next(t for t in SITE.topics if t.title == "How much paint do I need for a 12x12 bedroom?")
+        paint = replace(paint, title="How much paint do I need for a bedroom?", keyword="how much paint for a bedroom")
         old = cli.load_site
         cli.load_site = lambda site_id: replace(SITE, topics=(paint,) + tuple(t for t in SITE.topics if t is not paint))
         self.addCleanup(setattr, cli, "load_site", old)
@@ -167,9 +194,11 @@ class FlowTests(unittest.TestCase):
         prompt = llm.calls[0][1]["messages"][0]["content"]
         self.assertIn("Paint to buy: 3 gallons (HEADLINE", prompt)
         self.assertIn("Never calculate", prompt)
+        self.assertIn("no differences or comparisons between results", prompt)
         self.assertIn("Room length: 12 ft", prompt)
         review_prompt = llm.calls[1][1]["messages"][0]["content"]
         self.assertIn("must come only from these calculator results", review_prompt)
+        self.assertIn("never suggest a replacement number", review_prompt)
         self.assertNotIn("_calc_results", review_prompt)
         self.assertIn("🧮 paint-calculator: 3 gallons", tg.sent[0]["text"])
 
@@ -192,7 +221,8 @@ class FlowTests(unittest.TestCase):
         from dataclasses import replace
         import engine.cli as cli
 
-        topic = replace(SITE.topics[0], calculations=({"calculator": "paint-calculator", "input": {"lengthFt": "bad"}},))
+        topic = replace(SITE.topics[0], title="How much paint for a hallway?", keyword="paint for a hallway",
+                        calculations=({"calculator": "paint-calculator", "input": {"lengthFt": "bad"}},))
         old = cli.load_site
         cli.load_site = lambda site_id: replace(SITE, topics=(topic,))
         try:
@@ -205,8 +235,11 @@ class FlowTests(unittest.TestCase):
 
     def test_proposed_topics_need_valid_calculations_and_allowed_subjects(self):
         proposals = [
+            {"title": "How much paint for one coat vs two coats", "keyword": "paint one coat vs two coats",
+             "related_tool": "paint-calculator", "notes": "", "title_ko": "1회 vs 2회 칠 페인트",
+             "calculations": [{"calculator": "paint-calculator", "inputs": [{"key": "lengthFt", "value": "10"}]}]},
             {"title": "How much paint for a 10x10 room", "keyword": "paint 10x10 room", "related_tool": "paint-calculator",
-             "notes": "", "title_ko": "10x10 방 페인트",
+             "notes": "", "title_ko": "10x10 방 페인트 (치수만 바꾼 주제)",
              "calculations": [{"calculator": "paint-calculator", "inputs": [{"key": "lengthFt", "value": "10"}]}]},
             {"title": "Paint before replacing a circuit breaker", "keyword": "x", "related_tool": "paint-calculator",
              "notes": "", "title_ko": "금지", "calculations": [{"calculator": "paint-calculator", "inputs": []}]},
@@ -217,7 +250,8 @@ class FlowTests(unittest.TestCase):
         ]
         llm = FakeLLM([], [], topics=[proposals])
         fresh = topic_queue.propose(SITE, [], transport=llm)
-        self.assertEqual([t["title"] for t in fresh], ["How much paint for a 10x10 room"])
+        self.assertEqual([t["title"] for t in fresh], ["How much paint for one coat vs two coats"])
+        self.assertEqual(fresh[0]["calculations"], [{"calculator": "paint-calculator", "input": {"lengthFt": 10}}])
         self.assertEqual(fresh[0]["calculations"], [{"calculator": "paint-calculator", "input": {"lengthFt": 10}}])
         schema = llm.calls[0][1]["output_config"]["format"]["schema"]
         self.assertIn("calculations", schema["properties"]["topics"]["items"]["required"])
