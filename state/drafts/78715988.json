@@ -1,0 +1,344 @@
+{
+  "id": "78715988",
+  "site": "homerivet",
+  "status": "pending",
+  "created": "2026-11-30T04:33:51Z",
+  "topic": {
+    "title": "How many boxes of flooring for a 10x10 room?",
+    "keyword": "how much flooring for a 10x10 room",
+    "related_tool": "flooring-calculator",
+    "calculations": [
+      {
+        "calculator": "flooring-calculator",
+        "input": {
+          "lengthFt": 10,
+          "widthFt": 10,
+          "sqFtPerBox": 20,
+          "layout": "straight"
+        }
+      }
+    ]
+  },
+  "post": {
+    "slug": "how-much-flooring-for-10x10-room",
+    "title": "How Much Flooring for a 10x10 Room? Boxes Needed",
+    "description": "A 10x10 room has 100 square feet of floor. With 7% extra for a straight layout and 20 sq ft boxes, you need 6 boxes. Here is how the count works.",
+    "body": [
+      {
+        "type": "p",
+        "text": "A 10x10 room has 100 square feet of floor. With a straight layout, 7% extra for cuts, and boxes that cover 20 square feet each, you need 6 boxes. You can run your own measurements through the [Flooring Calculator](/flooring-calculator) to get the same kind of count for your room."
+      },
+      {
+        "type": "h2",
+        "text": "The worked example: 10 ft by 10 ft with 20 sq ft boxes"
+      },
+      {
+        "type": "p",
+        "text": "This example uses a room that is 10 feet long and 10 feet wide, a straight layout, and boxes that cover 20 square feet each. The calculator returned these results:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Floor area: 100 sq ft",
+          "Extra for cuts (straight layout): 7%",
+          "Flooring needed including extra: 107 sq ft",
+          "Boxes to buy: 6 boxes"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The steps behind those numbers are simple. Start with the floor area, which is length times width. Here, 10 ft times 10 ft gives 100 sq ft."
+      },
+      {
+        "type": "p",
+        "text": "Next, add the extra for cuts. A straight layout uses 7% extra, which brings the 100 sq ft up to 107 sq ft. That extra covers the pieces you trim at the walls, at the doorway, and at the ends of rows, plus the occasional damaged plank."
+      },
+      {
+        "type": "p",
+        "text": "Last, divide the total by the coverage printed on one box. Dividing 107 sq ft by 20 sq ft per box and rounding up gives 6 boxes. You always round up, because a partial box does not cover the floor."
+      },
+      {
+        "type": "p",
+        "text": "Rounding up matters. If the division comes out just above a whole number, you still need the next full box. Buying one box fewer than the rounded-up count is a common reason people run short partway through a room."
+      },
+      {
+        "type": "h2",
+        "text": "Why the 7% extra is there"
+      },
+      {
+        "type": "p",
+        "text": "Flooring comes in rectangular pieces, and rooms rarely are. Every wall that is not an even multiple of the board length creates an offcut, and those offcuts often cannot be reused in the same row. Some boards also get cracked or chipped during installation."
+      },
+      {
+        "type": "p",
+        "text": "The calculator uses 7% extra for a straight layout. For this 10x10 example, that 7% setting produces the 107 sq ft total and the 6-box count shown above."
+      },
+      {
+        "type": "p",
+        "text": "Diagonal layouts cut more pieces, so the calculator offers a larger extra for that setting. If you plan a diagonal pattern, choose that layout in the calculator instead of the straight setting."
+      },
+      {
+        "type": "h2",
+        "text": "Check the coverage on your box"
+      },
+      {
+        "type": "p",
+        "text": "The 20 sq ft per box in this example is the coverage for this worked case, but products differ. Some boxes cover more and some cover less. Look at the label or product page for the square feet per box, and enter that number into the calculator."
+      },
+      {
+        "type": "p",
+        "text": "If the coverage on your box is different, the box count changes. Use the number printed on the product you are actually buying, not a number from an article or from another brand."
+      },
+      {
+        "type": "h2",
+        "text": "Steps to estimate your own room"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Measure the length and width of the room in feet. Measure at the widest points and use the longest straight run for each side.",
+          "Multiply length by width to get the floor area in square feet. Skip any area you will not cover, such as a closet you plan to floor separately.",
+          "Choose the straight layout setting, which adds 7% extra for cuts.",
+          "Read the square feet per box from the product label, then enter it as the coverage per box.",
+          "Divide the flooring needed, including the extra, by the coverage per box, and round up to the next whole box."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If your room is not a simple rectangle, split it into rectangles, add their areas together, and use the total as your floor area. The [Square Footage Calculator](/square-footage-calculator) handles rectangles, triangles, and circles if one section has a different shape."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes with box counts"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Using the wall measurements instead of the floor size. Measure the floor, not the walls.",
+          "Forgetting the extra. Buying exactly the floor area leaves no margin for cuts, so you may come up short.",
+          "Assuming every box covers the same area. Check the label on each product, because coverage varies by brand and plank size.",
+          "Buying from different production runs. Boxes from different lots can vary slightly in shade. Buy everything you need in one purchase when you can."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If you are comparing materials for a different room size, the [laminate example for a 12x14 room](/blog/how-much-laminate-flooring-12x14-room) walks through the same steps with a different floor. For tile, the [tile box example](/blog/how-many-boxes-of-12x24-tile-10x10-floor) shows how tile boxes are counted."
+      },
+      {
+        "type": "h2",
+        "text": "FAQ"
+      },
+      {
+        "type": "h3",
+        "text": "Do I need to subtract the area of cabinets or a bathtub?"
+      },
+      {
+        "type": "p",
+        "text": "For many DIY installs, people do not subtract built-in areas like cabinets, because flooring often runs under them and the extra helps cover the difference. If a fixed area is large, you can subtract it from the floor area and use the result. Keeping the full area is the simpler approach."
+      },
+      {
+        "type": "h3",
+        "text": "Should I buy one extra box as a spare?"
+      },
+      {
+        "type": "p",
+        "text": "The 7% extra is already included in the box count, so the 6 boxes in this example already cover cuts. Some people keep a spare box for future repairs, which is a personal choice. If you do, keep it from the same lot if you can, since later boxes may differ in color."
+      },
+      {
+        "type": "h3",
+        "text": "Does a 10x10 room always need 6 boxes?"
+      },
+      {
+        "type": "p",
+        "text": "No. The count depends on the coverage printed on your box and on the layout you choose. This example uses 20 sq ft per box and a straight layout. If your product covers a different amount, enter your own values into the [Flooring Calculator](/flooring-calculator) to get your count."
+      },
+      {
+        "type": "h3",
+        "text": "Can I use this for vinyl plank or hardwood too?"
+      },
+      {
+        "type": "p",
+        "text": "The method is the same for laminate, hardwood, and vinyl plank: floor area, plus the extra for your layout, divided by the coverage per box, rounded up. Always use the coverage printed on the product you buy."
+      }
+    ],
+    "relatedTool": "flooring-calculator",
+    "sources": [
+      {
+        "title": "Lowe's: How to calculate the correct footage when purchasing flooring",
+        "url": "https://pdf.lowes.com/productdocuments/3f70b1c9-8ab7-4125-a2e7-9a3d080d2861/08130541.pdf"
+      }
+    ],
+    "calculations": [
+      {
+        "calculator": "flooring-calculator",
+        "input": {
+          "lengthFt": 10,
+          "widthFt": 10,
+          "sqFtPerBox": 20,
+          "layout": "straight"
+        }
+      }
+    ],
+    "_calc_results": [
+      {
+        "calculator": "flooring-calculator",
+        "input": {
+          "lengthFt": 10,
+          "widthFt": 10,
+          "sqFtPerBox": 20,
+          "layout": "straight"
+        },
+        "results": [
+          {
+            "key": "boxes",
+            "label": "Boxes to buy",
+            "value": 6,
+            "unit": "boxes",
+            "digits": 0,
+            "primary": true,
+            "number": "6",
+            "display": "6 boxes"
+          },
+          {
+            "key": "neededSqFt",
+            "label": "Flooring needed incl. extra",
+            "value": 107,
+            "unit": "sq ft",
+            "digits": 1,
+            "primary": false,
+            "number": "107",
+            "display": "107 sq ft"
+          },
+          {
+            "key": "areaSqFt",
+            "label": "Floor area",
+            "value": 100,
+            "unit": "sq ft",
+            "digits": 1,
+            "primary": false,
+            "number": "100",
+            "display": "100 sq ft"
+          },
+          {
+            "key": "wastePct",
+            "label": "Extra included",
+            "value": 7,
+            "unit": "%",
+            "digits": 0,
+            "primary": false,
+            "number": "7",
+            "display": "7 %"
+          }
+        ]
+      }
+    ],
+    "_calc_fields": [
+      {
+        "calculator": "flooring-calculator",
+        "fields": [
+          {
+            "kind": "number",
+            "key": "lengthFt",
+            "label": "Room length",
+            "unit": "ft",
+            "default": 12,
+            "step": 0.5
+          },
+          {
+            "kind": "number",
+            "key": "widthFt",
+            "label": "Room width",
+            "unit": "ft",
+            "default": 15,
+            "step": 0.5
+          },
+          {
+            "kind": "number",
+            "key": "sqFtPerBox",
+            "label": "Coverage per box",
+            "unit": "sq ft",
+            "default": 20,
+            "step": 0.1,
+            "help": "Printed on the flooring box or product page."
+          },
+          {
+            "kind": "select",
+            "key": "layout",
+            "label": "Layout",
+            "default": "straight",
+            "options": [
+              {
+                "value": "straight",
+                "label": "Straight (7% extra)"
+              },
+              {
+                "value": "diagonal",
+                "label": "Diagonal (15% extra)"
+              },
+              {
+                "value": "custom",
+                "label": "Custom extra %"
+              }
+            ]
+          },
+          {
+            "kind": "number",
+            "key": "wastePct",
+            "label": "Extra for cuts",
+            "unit": "%",
+            "default": 10,
+            "step": 1,
+            "showWhen": {
+              "key": "layout",
+              "equals": "custom"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "review": {
+    "title_ko": "10x10 방 바닥재는 얼마나 필요할까? 필요한 박스 수",
+    "summary_ko": [
+      "10x10 피트(100 sq ft) 방을 예로 들어, 직선 배치와 7% 여분, 박스당 20 sq ft 기준으로 계산합니다.",
+      "계산기 결과는 바닥 면적 100 sq ft, 여분 포함 107 sq ft, 박스 6개입니다.",
+      "107을 20으로 나눈 뒤 올림하여 6박스가 되며, 부분 박스는 바닥을 덮지 못하므로 항상 올림합니다.",
+      "7% 여분은 벽면, 출입구, 행 끝의 절단 조각과 파손된 판재를 위한 것이며, 대각선 배치는 더 많은 여분이 필요하다고 설명합니다.",
+      "박스당 커버리지는 제품 라벨 값을 써야 하며, 다른 글이나 브랜드의 수치를 쓰면 안 된다고 강조합니다.",
+      "직접 방을 계산하는 5단계 절차, 불규칙한 방은 사각형으로 나눠 면적을 더하는 방법, 흔한 실수 4가지를 안내합니다.",
+      "FAQ에서 캐비닛 면적 공제, 여분 박스 구매, 다른 바닥재에 대한 적용 여부를 다룹니다."
+    ],
+    "issues": [
+      {
+        "severity": "low",
+        "ko": "\"Diagonal layouts cut more pieces, so the calculator offers a larger extra for that setting.\" 대각선 배치의 여분 비율이 몇 %인지 밝히지 않아, 독자가 계산기에서 어떤 값이 나오는지 가늠할 수 없습니다.",
+        "en": "The diagonal layout's extra percentage is not stated. Readers cannot tell what the calculator will return for it. Consider naming the figure, or say the calculator's current setting explicitly."
+      },
+      {
+        "severity": "low",
+        "ko": "\"The Square Footage Calculator handles rectangles, triangles, and circles\" 라는 다른 도구의 기능 설명은 제공된 계산 결과에 근거가 없습니다. 실제 지원 도형이 맞는지 확인해 주세요.",
+        "en": "The claim that the Square Footage Calculator handles rectangles, triangles, and circles is not supported by the provided calculator results. Please confirm it against the live tool."
+      },
+      {
+        "severity": "low",
+        "ko": "\"Measure at the widest points and use the longest straight run for each side.\" 직사각형이 아닌 방에서는 가장 넓은 지점을 재라는 지시가 모호하고, 사각형 방에서는 벽 길이가 일정하지 않을 수 있다는 점과 맞지 않습니다.",
+        "en": "\"Measure at the widest points and use the longest straight run for each side\" is vague for a room that is a true rectangle, and it could mislead readers whose walls are not parallel. A short clarification would help."
+      }
+    ],
+    "verdict": "ok",
+    "applied": [
+      "\"Lowe's suggests about 5 to 7% extra for a straight layout and 10 to 15% for a diagonal one.\" 부분의 5~7%, 10~15%는 계산기 결과에 없는 수치입니다. 작성자가 출처에서 가져온 것으로 보이지만 확인되지 않은 수치를 인용하고 있습니다.",
+      "\"The calculator uses 7% for a straight layout and 15% for a diagonal layout.\" 부분의 대각선 15%는 제공된 계산기 결과에 없는 수치입니다. 계산기 결과에는 직선 7%만 있습니다.",
+      "\"a 10% tile allowance\" 및 \"laminate example for a 12x14 room\" 링크 설명의 10% 타일 여유분과 12x14 면적은 이 글의 계산 결과가 아닌 수치입니다.",
+      "\"Buying one box fewer than the rounded-up count is the most common reason people run short partway through a room.\" 부분은 근거 없이 '가장 흔한 원인'이라고 단정하고 있습니다.",
+      "\"Flooring retailers give similar ranges.\" 부분은 한 업체의 자료를 업계 전체로 일반화하고 있습니다.",
+      "목록의 \"Extra for cuts (straight layout): 7 %\"에서 숫자와 % 기호 사이에 공백이 있습니다. 본문 다른 곳은 \"7%\"로 붙여 씁니다."
+    ],
+    "word_count": 962
+  },
+  "model": "claude-haiku-5-5",
+  "recovered_from": [],
+  "cost_krw": 15,
+  "api_calls": 6,
+  "telegram_message_id": 136
+}

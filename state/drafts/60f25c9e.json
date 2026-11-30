@@ -1,0 +1,252 @@
+{
+  "id": "60f25c9e",
+  "site": "devrivet",
+  "status": "pending",
+  "created": "2026-11-30T04:32:44Z",
+  "topic": {
+    "title": "URL Encode a Query Parameter with Special Characters: Step-by-Step",
+    "keyword": "url encode query parameter",
+    "related_tool": "url-encoder"
+  },
+  "post": {
+    "slug": "url-encode-query-parameter-special-characters",
+    "title": "URL Encode a Query Parameter with Special Characters",
+    "description": "Encode a query parameter value with encodeURIComponent so &, =, #, + and non-ASCII characters survive. Step-by-step examples and the output to expect.",
+    "body": [
+      {
+        "type": "p",
+        "text": "To URL encode a query parameter value, pass the raw value through encodeURIComponent() in JavaScript, or urllib.parse.quote(value, safe='') in Python. Both percent-encode every character that has a special meaning in a URL, so the value can't be mistaken for the end of the parameter or the start of a new one."
+      },
+      {
+        "type": "p",
+        "text": "To check your output as you go, paste the raw value into the [URL Encoder / Decoder](/url-encoder) and compare the result with the examples below."
+      },
+      {
+        "type": "h2",
+        "text": "Why special characters break query strings"
+      },
+      {
+        "type": "p",
+        "text": "A query string is a list of key=value pairs separated by &. Everything after # is a fragment. Those characters are structural, so they need special handling when they appear inside a value."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "& separates parameters. A raw & in a value starts a new parameter.",
+          "= separates a key from its value. A raw = in a value is usually accepted by browsers, but it makes the pair harder to parse correctly, and some parsers split on the first = and some on every =.",
+          "# starts the fragment. Everything after a raw # is dropped by the browser and is never sent to the server.",
+          "+ means a space in form-encoded query strings. A raw + in a value often arrives as a space.",
+          "Non-ASCII characters such as é or emoji must be encoded as UTF-8 bytes, each written as %XX."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Take this search term: Tom & Jerry's café #1 + extras=yes"
+      },
+      {
+        "type": "p",
+        "text": "If you append it without encoding, you get this string:"
+      },
+      {
+        "type": "code",
+        "lang": "text",
+        "text": "https://example.com/search?q=Tom & Jerry's café #1 + extras=yes"
+      },
+      {
+        "type": "p",
+        "text": "That string is not a valid URL. It contains raw spaces and a non-ASCII character, and the characters after the & and # are interpreted in ways you did not intend. The & splits the value, so q receives only 'Tom ' with a trailing space, because the space before the & is kept. The text after the & becomes a separate key, ' Jerry's café ', with surrounding spaces and no value. Everything from the # onward is a fragment. The browser drops it, so the server never sees #1 + extras=yes at all."
+      },
+      {
+        "type": "h2",
+        "text": "Step 1: Encode the value with encodeURIComponent"
+      },
+      {
+        "type": "p",
+        "text": "In JavaScript, encodeURIComponent() is the right function for a single value. It escapes everything except letters, digits and the characters - _ . ! ~ * ' ( )."
+      },
+      {
+        "type": "code",
+        "lang": "javascript",
+        "text": "const raw = \"Tom & Jerry's café #1 + extras=yes\";\nconst encoded = encodeURIComponent(raw);\nconsole.log(encoded);\n// Tom%20%26%20Jerry's%20caf%C3%A9%20%231%20%2B%20extras%3Dyes"
+      },
+      {
+        "type": "p",
+        "text": "Look at each special character:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "& becomes %26",
+          "= becomes %3D",
+          "# becomes %23",
+          "+ becomes %2B",
+          "space becomes %20",
+          "é becomes %C3%A9, the two UTF-8 bytes for the character"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The apostrophe in Jerry's stays as-is, because encodeURIComponent() does not escape '. That is valid inside a query value. If your target system is strict and you want it escaped too, replace it yourself, but most servers accept it."
+      },
+      {
+        "type": "h2",
+        "text": "Step 2: Append the encoded value to the query string"
+      },
+      {
+        "type": "p",
+        "text": "Encode each value separately, then join the pairs with & yourself. Do not encode the whole URL, or the ? and & separators will be encoded too."
+      },
+      {
+        "type": "code",
+        "lang": "javascript",
+        "text": "const base = \"https://example.com/search\";\nconst params = {\n  q: \"Tom & Jerry's café #1 + extras=yes\",\n  page: \"2\"\n};\nconst query = Object.entries(params)\n  .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)\n  .join(\"&\");\nconst url = `${base}?${query}`;\nconsole.log(url);\n// https://example.com/search?q=Tom%20%26%20Jerry's%20caf%C3%A9%20%231%20%2B%20extras%3Dyes&page=2"
+      },
+      {
+        "type": "p",
+        "text": "In practice, URLSearchParams does this for you and handles the encoding of each pair:"
+      },
+      {
+        "type": "code",
+        "lang": "javascript",
+        "text": "const url = new URL(\"https://example.com/search\");\nurl.searchParams.set(\"q\", \"Tom & Jerry's café #1 + extras=yes\");\nurl.searchParams.set(\"page\", \"2\");\nconsole.log(url.toString());\n// https://example.com/search?q=Tom+%26+Jerry%27s+caf%C3%A9+%231+%2B+extras%3Dyes&page=2"
+      },
+      {
+        "type": "p",
+        "text": "URLSearchParams uses form encoding, so the apostrophe is escaped as %27 and spaces appear as +. Both forms decode to the same value in a standard form parser. Pick one style per project and stick with it. For the space details, see [URL Encode Space: Why %20 or + Shows Up in URLs](/blog/url-encode-space-20-or-plus)."
+      },
+      {
+        "type": "h2",
+        "text": "Step 3: Python equivalent"
+      },
+      {
+        "type": "p",
+        "text": "In Python, use urllib.parse.quote with safe='' so that the default safe characters (including /) are also encoded. For form-style output with +, use urlencode."
+      },
+      {
+        "type": "code",
+        "lang": "python",
+        "text": "from urllib.parse import quote, urlencode\n\nraw = \"Tom & Jerry's café #1 + extras=yes\"\nprint(quote(raw, safe=''))\n# Tom%20%26%20Jerry%27s%20caf%C3%A9%20%231%20%2B%20extras%3Dyes\n\nprint(urlencode({'q': raw, 'page': 2}))\n# q=Tom+%26+Jerry%27s+caf%C3%A9+%231+%2B+extras%3Dyes&page=2"
+      },
+      {
+        "type": "p",
+        "text": "Python's quote() with default arguments keeps / unescaped and escapes the apostrophe as %27. Always pass safe='' when the input is a value, not a path."
+      },
+      {
+        "type": "h2",
+        "text": "Verify the result by decoding it"
+      },
+      {
+        "type": "p",
+        "text": "A quick round trip confirms the encoding. Decoding the output must give back the exact raw string."
+      },
+      {
+        "type": "code",
+        "lang": "javascript",
+        "text": "const encoded = encodeURIComponent(raw);\nconsole.log(decodeURIComponent(encoded) === raw); // true"
+      },
+      {
+        "type": "p",
+        "text": "Also check the byte length of non-ASCII characters. The café example uses two bytes for é, so it appears as %C3%A9. If you see a single %E9 for é, the value was encoded as Latin-1 instead of UTF-8, and the receiving server will likely show garbled text."
+      },
+      {
+        "type": "h2",
+        "text": "Common pitfalls"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Encoding the whole URL. encodeURIComponent('https://example.com/?a=1') turns : / ? = into escapes and the link stops working. Encode values only.",
+          "Double encoding. If a value is already encoded and you encode it again, %20 becomes %2520. Decode once at the boundary, or encode once at the edge.",
+          "Forgetting the keys. Keys with special characters also need encoding, though most keys are plain ASCII.",
+          "Assuming + is literal. On the server side, many frameworks decode + as a space. If you need a literal plus, send %2B.",
+          "Non-UTF-8 back ends. Some legacy systems expect a different charset. Check what the server expects before you pick an encoding."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "DevRivet's [URL Encoder](/url-encoder) runs entirely in your browser, which matters when the value contains tokens, API keys or personal data. You can test sensitive strings there without sending them to a server."
+      },
+      {
+        "type": "h2",
+        "text": "Quick reference"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "& → %26",
+          "= → %3D",
+          "# → %23",
+          "+ → %2B",
+          "? → %3F",
+          "/ → %2F with encodeURIComponent() or quote(value, safe=''); Python quote() leaves / unescaped by default",
+          "é → %C3%A9",
+          "space → %20 with encodeURIComponent, + with URLSearchParams"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If you also need to prepare test values for the same request, the [Unix Timestamp Converter](/timestamp-converter) and [UUID Generator](/uuid-generator) can help. For encoding data for a header or body rather than a URL, see [Base64 vs Base64URL](/blog/base64-vs-base64url-differences-when-to-use)."
+      },
+      {
+        "type": "h2",
+        "text": "FAQ"
+      },
+      {
+        "type": "h3",
+        "text": "Should I encode the whole URL or only the parameter values?"
+      },
+      {
+        "type": "p",
+        "text": "Only the values, and the keys if they are dynamic. The scheme, host, path, ? and & separators must stay unencoded, or the URL will not work. Build the query from encoded pieces, as shown above."
+      },
+      {
+        "type": "h3",
+        "text": "Do I need to encode the apostrophe or parentheses?"
+      },
+      {
+        "type": "p",
+        "text": "Not usually. encodeURIComponent leaves ' ( ) unescaped, and they are valid in query values. Encode them only if a downstream system requires it."
+      },
+      {
+        "type": "h3",
+        "text": "Can I put a # inside a query value if I encode it?"
+      },
+      {
+        "type": "p",
+        "text": "Yes. Once # is encoded as %23, it is part of the value and the server receives it. A raw # always starts the fragment, so it must never appear unencoded in a value."
+      }
+    ],
+    "relatedTool": "url-encoder"
+  },
+  "review": {
+    "title_ko": "특수문자가 포함된 쿼리 파라미터 URL 인코딩하기",
+    "summary_ko": [
+      "쿼리 파라미터 값을 URL 인코딩하는 방법을 설명합니다. JavaScript는 encodeURIComponent(), Python은 urllib.parse.quote(value, safe='')를 사용합니다.",
+      "&, =, #, +는 URL에서 구조적 의미를 가지므로 값 안에 그대로 두면 파라미터가 잘리거나 값이 잘못 해석됩니다. 예시 문자열 'Tom & Jerry's café #1 + extras=yes'를 인코딩하지 않고 붙이면 q 값이 'Tom '만 되고, #부터는 프래그먼트로 버려집니다.",
+      "1단계에서는 encodeURIComponent()로 값을 인코딩하면 &는 %26, =는 %3D, #는 %23, +는 %2B, 공백은 %20, é는 UTF-8 바이트인 %C3%A9가 됨을 보여줍니다. 작은따옴표는 인코딩되지 않습니다.",
+      "2단계에서는 키와 값을 각각 인코딩한 뒤 &로 직접 연결하라고 안내합니다. URLSearchParams를 쓰면 공백이 +, 작은따옴표가 %27로 인코딩됩니다.",
+      "3단계는 Python의 quote(raw, safe='')와 urlencode() 예시입니다. quote() 기본값은 /를 그대로 두므로 값에는 safe=''를 써야 합니다.",
+      "결과를 decodeURIComponent로 되돌려 원문과 같은지 확인하는 방법, 잘못된 UTF-8 인코딩(%E9) 판별법, 전체 URL 인코딩·이중 인코딩·+ 해석 등의 주의점과 빠른 참조표, FAQ가 이어집니다."
+    ],
+    "issues": [
+      {
+        "severity": "low",
+        "ko": "본문에서 \"runs entirely in your browser\"라고 쓴 DevRivet URL Encoder의 클라이언트 전용 실행 여부는 글 안에서 검증할 수 없습니다. 실제로 서버로 값을 전송하지 않는지 확인한 뒤 게시하세요.",
+        "en": "The claim that the DevRivet URL Encoder runs entirely in the browser (so sensitive values are never sent to a server) cannot be verified from the post. Confirm it before publishing, since the post relies on it for privacy advice."
+      }
+    ],
+    "verdict": "ok",
+    "applied": [
+      "\"The + would likely come back as a space, and extras=yes would become a second parameter.\" 부분이 잘못되었습니다. 원문 예시에서 # 뒤의 내용(\"#1 + extras=yes\")은 프래그먼트이므로 브라우저가 서버로 보내지 않습니다. 따라서 + 가 공백으로 해석되거나 extras=yes가 두 번째 파라미터가 되는 일은 없습니다. 바로 앞 문단의 \"never sent to the server\" 설명과도 모순됩니다.",
+      "\"the parameter Jerry's café as a separate key with no value\" 설명에서 실제로 서버가 받는 키는 앞뒤 공백이 포함된 \" Jerry's café \" 입니다. 또한 원문 URL에는 공백과 é가 인코딩되지 않은 상태로 들어 있어 유효한 URL이 아닙니다.",
+      "\"q receives only Tom\"이라는 설명은 정확히 말하면 q 값이 'Tom'에 끝 공백이 붙은 'Tom '이 됩니다. 예시를 더 정확하게 하려면 공백이 포함된다고 명시하는 것이 좋습니다.",
+      "빠른 참조의 \"/ → %2F (when encoding a value with quote() or encodeURIComponent)\"는 조건이 모호합니다. Python quote()는 기본값(safe='/')에서는 /를 인코딩하지 않으므로, safe=''를 명시해야 %2F가 된다고 적는 것이 정확합니다."
+    ],
+    "word_count": 1159
+  },
+  "model": "claude-haiku-5-5",
+  "recovered_from": [],
+  "cost_krw": 22,
+  "api_calls": 6,
+  "telegram_message_id": 135
+}
