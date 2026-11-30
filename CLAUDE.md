@@ -18,7 +18,7 @@ The owner does not read English: the Korean summary and review are how posts get
     (`state/topics/<id>.json`) when fewer than 7 remain. Topic rules (2026-11-30, both for queued and proposed
     topics): size-only topics (a dimension like `14x16` or `400 sq ft` in the title/keyword; product sizes such as
     `12x24 tile` are fine) and topics similar (`SIMILAR_AT`) to a live, removed or already drafted post are
-    skipped — never deleted — and listed in `state/skipped/<id>.json` and the workflow log. Locked by `TopicRuleTests`
+    skipped — never deleted — and listed in `state/skipped/<id>.json` and the workflow log. Locked by ``tests/test_topics.py``
   - `sitecontent.py` reads the site repo checkout (`vendor/<repo>`: `content/blog` titles/slugs and slugs removed
     in `public/_redirects`) for the duplicate check; a new post may not reuse any of those slugs. Best-effort:
     a missing checkout only prints a warning

@@ -46,6 +46,8 @@ def write_checkout(vendor: Path, repo: str, posts: dict[str, str], redirects: st
 class SizeOnlyTopicTests(unittest.TestCase):
     CAUGHT = [
         "How Much Paint for a 14x16 Room",
+        "How Much Concrete for a 10x10x4 Slab?",
+        "Paint a 12 x 12 x 8 Room",
         "How many square feet is 24x24",
         "How Much Paint for a 14x16 Room with 9 ft Ceilings?",
         "How Many Boxes of Tile for a 4x6 Entryway?",

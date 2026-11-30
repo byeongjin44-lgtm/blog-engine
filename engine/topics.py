@@ -28,7 +28,8 @@ REFILL_COUNT = 10  # how many to ask for
 _UNIT = r"(?:\s*-?\s*(?:ft|foot|feet|in|inch|inches)\b\.?|\s*['\"′″])?"
 _NUM = r"\d+(?:\.\d+)?"
 _SIZE_RE = re.compile(
-    rf"(?<![\w.])(?P<size>{_NUM}{_UNIT}\s*(?:x|×|by)\s*{_NUM}{_UNIT})(?!\w)(?P<next>(?:\s+[a-z]+){{0,2}})", re.I)
+    rf"(?<![\w.])(?P<size>{_NUM}{_UNIT}\s*(?:x|×|by)\s*{_NUM}{_UNIT}(?:\s*(?:x|×|by)\s*{_NUM}{_UNIT})?)(?!\w)(?P<next>(?:\s+[a-z]+){{0,2}})", re.I)
+# Also catches three-part sizes (10x10x4 slab, 12x12x8 room).
 # A size followed (within two words) by one of these names a product (12x24 tile, 2x6 deck boards, 4x8 foam
 # sheet), not a project area.
 PRODUCT_WORDS = frozenset(

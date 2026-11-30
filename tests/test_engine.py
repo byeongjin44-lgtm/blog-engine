@@ -311,7 +311,7 @@ class RecoveryTests(unittest.TestCase):
 
     def test_extra_drafts_beyond_daily_quota(self):
         # The first two queued topics are both cron topics, which make_post() fits. The first post carries its
-        # topic's title (a post titled like the second topic would make that topic a duplicate, see TopicRuleTests).
+        # topic's title (a post titled like the second topic would make that topic a duplicate, see tests/test_topics.py).
         first = {**make_post(), "title": SITE.topics[0].title}
         llm = FakeLLM([first, make_post(slug="cron-every-monday-2")], [OK_REVIEW, OK_REVIEW])
         run_draft(["devrivet"], state_dir=self.tmp, telegram=FakeTelegram(), llm_transport=llm, github_transport=FakeGitHub(), extra=1)
