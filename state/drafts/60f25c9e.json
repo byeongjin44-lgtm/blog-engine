@@ -1,7 +1,7 @@
 {
   "id": "60f25c9e",
   "site": "devrivet",
-  "status": "pending",
+  "status": "published",
   "created": "2026-11-30T04:32:44Z",
   "topic": {
     "title": "URL Encode a Query Parameter with Special Characters: Step-by-Step",
@@ -216,7 +216,8 @@
         "text": "Yes. Once # is encoded as %23, it is part of the value and the server receives it. A raw # always starts the fragment, so it must never appear unencoded in a value."
       }
     ],
-    "relatedTool": "url-encoder"
+    "relatedTool": "url-encoder",
+    "published": "2026-11-30"
   },
   "review": {
     "title_ko": "특수문자가 포함된 쿼리 파라미터 URL 인코딩하기",
@@ -248,5 +249,7 @@
   "recovered_from": [],
   "cost_krw": 22,
   "api_calls": 6,
-  "telegram_message_id": 135
+  "telegram_message_id": 135,
+  "decided": "2026-11-30T04:51:03Z",
+  "published_file": "https://github.com/byeongjin44-lgtm/devrivet/blob/master/content/blog/url-encode-query-parameter-special-characters.json"
 }

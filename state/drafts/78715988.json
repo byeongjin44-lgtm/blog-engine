@@ -1,7 +1,7 @@
 {
   "id": "78715988",
   "site": "homerivet",
-  "status": "pending",
+  "status": "published",
   "created": "2026-11-30T04:33:51Z",
   "topic": {
     "title": "How many boxes of flooring for a 10x10 room?",
@@ -295,7 +295,8 @@
           }
         ]
       }
-    ]
+    ],
+    "published": "2026-11-30"
   },
   "review": {
     "title_ko": "10x10 방 바닥재는 얼마나 필요할까? 필요한 박스 수",
@@ -340,5 +341,7 @@
   "recovered_from": [],
   "cost_krw": 15,
   "api_calls": 6,
-  "telegram_message_id": 136
+  "telegram_message_id": 136,
+  "decided": "2026-11-30T04:50:59Z",
+  "published_file": "https://github.com/byeongjin44-lgtm/homerivettools/blob/main/content/blog/how-much-flooring-for-10x10-room.json"
 }
