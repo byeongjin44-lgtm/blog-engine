@@ -193,11 +193,19 @@ def _final_review(transport):
 
 
 def draft(site: Site, topic: Topic, existing: dict[str, str], transport: Transport | None = None,
-          calc: dict | None = None) -> tuple[dict, dict]:
+          calc: dict | None = None, blocked_slugs: set[str] | frozenset[str] = frozenset()) -> tuple[dict, dict]:
     """Returns (post, review). Raises DraftError if no publishable draft could be produced.
-    `calc` = {"results": [...], "fields": [...]} from engine.calculator for sites whose numbers come from code."""
+    `calc` = {"results": [...], "fields": [...]} from engine.calculator for sites whose numbers come from code.
+    `blocked_slugs` = slugs of the site's live and removed (redirected) posts, never reused (engine/sitecontent.py)."""
     fmt = get_format(site.format)
     existing_slugs = set(existing)
+
+    def validate(post: dict) -> list[str]:
+        errors = fmt["validate"](post, site, existing_slugs)
+        slug = post.get("slug")
+        if slug in blocked_slugs and slug not in existing_slugs:
+            errors.append(f"slug '{slug}' was already used on the site (live or removed post); choose a different slug")
+        return errors
 
     try:
         post = write_post(site, topic, existing, transport, calc=calc)
@@ -208,10 +216,10 @@ def draft(site: Site, topic: Topic, existing: dict[str, str], transport: Transpo
         # Usually the model thought too long or wrote too much: retry tighter and without up-front thinking.
         post = write_post(site, topic, existing, transport, feedback=[shorter], previous={"note": "cut off"}, calc=calc,
                           no_thinking=True)
-    errors = fmt["validate"](post, site, existing_slugs)
+    errors = validate(post)
     if errors:
         post = write_post(site, topic, existing, transport, feedback=errors, previous=post, calc=calc)
-        errors = fmt["validate"](post, site, existing_slugs)
+        errors = validate(post)
         if errors:
             raise DraftError("draft failed validation twice: " + "; ".join(errors))
 
@@ -229,7 +237,7 @@ def draft(site: Site, topic: Topic, existing: dict[str, str], transport: Transpo
             with _optional_work(transport):
                 revised = write_post(site, topic, existing, transport,
                                      feedback=[i.get("en") or i["ko"] for i in issues], previous=post, calc=calc)
-                if fmt["validate"](revised, site, existing_slugs):
+                if validate(revised):
                     break  # the revision broke the post's structure: keep the last valid version
                 new_review = review_post(site, revised, transport, calc=calc)
         except BudgetExceeded:

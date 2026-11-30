@@ -1,6 +1,6 @@
 """Entry points used by the GitHub Actions workflows.
 
-    python -m engine draft            # draft today's posts for every site (respects posts_per_day)
+    python -m engine draft            # draft posts for every site (respects posts_per_day; scheduled Mon/Wed/Fri)
     python -m engine draft --site X   # one site only
     python -m engine poll             # process Telegram Approve / Reject buttons once
     python -m engine listen           # wait for buttons and handle them immediately (up to 4 h)
@@ -18,7 +18,7 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from engine import calculator, state
+from engine import calculator, sitecontent, state
 from engine.config import Site, all_site_ids, load_site
 from engine.budget import BUDGET_KRW, HARD_LIMIT_KRW, BudgetExceeded, CostGuard
 from engine.errors import OwnerActionRequired
@@ -136,8 +136,10 @@ def _draft_site(site_id: str, tg: Telegram, state_dir: Path, llm_transport, gith
 def _draft_one(site: Site, tg: Telegram, state_dir: Path, publisher, llm_transport) -> bool:
     """Draft one post, recovering on its own: retry with the fallback model, then try the next topic.
     Returns False only if every attempt failed (the owner then gets one summary message)."""
+    # What the site already has or removed (best-effort: missing checkout = warning, engine records only).
+    content = sitecontent.load(site)
     try:
-        added = topic_queue.refill_if_low(site, state_dir, transport=llm_transport)
+        added = topic_queue.refill_if_low(site, state_dir, transport=llm_transport, content=content)
     except OwnerActionRequired:
         raise
     except Exception as e:  # noqa: BLE001 — drafting can continue with the topics left
@@ -147,7 +149,9 @@ def _draft_one(site: Site, tg: Telegram, state_dir: Path, publisher, llm_transpo
         lines = "\n".join(f"• {esc(t['title_ko'])} <i>({esc(t['keyword'])})</i>" for t in added)
         tg.send(f"🗂 <b>[{esc(site.name)}]</b> 주제가 부족해 새 주제 {len(added)}개를 추가했습니다.\n{lines}")
 
-    candidates = topic_queue.remaining(site, state_dir)[:MAX_TOPICS_PER_POST]
+    left, skipped = topic_queue.classify(site, state_dir, content)
+    topic_queue.log_skipped(site, skipped, state_dir)
+    candidates = left[:MAX_TOPICS_PER_POST]
     if not candidates:
         tg.send(f"📭 <b>[{esc(site.name)}]</b> 쓸 수 있는 주제가 없습니다. sites/{site.id}/topics.toml에 주제를 추가해 주세요.")
         return False
@@ -175,7 +179,8 @@ def _draft_one(site: Site, tg: Telegram, state_dir: Path, publisher, llm_transpo
                 attempts.append(f"{topic.title} / {model}: 글 1개당 한도 {BUDGET_KRW}원을 이미 써서 시도하지 않음")
                 break
             try:
-                post, review = draft(replace(site, writer_model=model), topic, existing, transport=guard, calc=calc)
+                post, review = draft(replace(site, writer_model=model), topic, existing, transport=guard, calc=calc,
+                                     blocked_slugs=content.blocked_slugs())
             except OwnerActionRequired:
                 raise
             except BudgetExceeded as e:
@@ -337,6 +342,13 @@ def run_check(*, require_calculator: bool = False) -> None:
                     raise
                 note = " (calculator not available here, calculations not checked)"
         print(f"[{site.id}] ok: {len(site.tools)} tools, {len(site.topics)} topics{note}")
+        # Which queued topics the topic rules skip (size-only / duplicate); informational, never fails the check.
+        content = sitecontent.load(site)
+        left, skipped = topic_queue.classify(site, content=content)
+        print(f"[{site.id}] queue: {len(left)} topics left, {len(skipped)} skipped"
+              + ("" if content.read else " (site checkout not found: duplicates checked against engine records only)"))
+        for t, reason in skipped:
+            print(f"  skip: {t.title} — {reason}")
 
 
 def main(argv: list[str] | None = None) -> int:
