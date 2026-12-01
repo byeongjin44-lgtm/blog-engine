@@ -106,3 +106,54 @@ notes = "Explain fast hashes vs password hashing functions (bcrypt, scrypt, Argo
 title = "SQL formatting conventions: a readable style guide"
 keyword = "sql formatting best practices"
 related_tool = "sql-formatter"
+
+# 2026-12-01: added from Search Console (Nov 2026). Impressions came from specific error messages and
+# regex patterns (phone regex, "unexpected token in json", JWT exp) and the regex tester / UUID pages.
+# More of the same kind of question, none overlapping a published post.
+
+[[topics]]
+title = "JSON.parse \"Unexpected token o\": you passed an object, not a string"
+keyword = "json parse unexpected token o"
+related_tool = "json-formatter"
+notes = "Cause: JSON.parse on an already-parsed object becomes '[object Object]'. Cover fetch res.json() then JSON.parse again, localStorage, axios auto-parsing. Do not repeat the general 'unexpected token in JSON at position' post; link the idea briefly."
+
+[[topics]]
+title = "\"Unexpected end of JSON input\": causes and fixes"
+keyword = "unexpected end of json input"
+related_tool = "json-formatter"
+notes = "Empty response body (204, failed request), truncated strings, JSON.parse(''), reading a stream twice. Show how to check the raw text before parsing."
+
+[[topics]]
+title = "JavaScript regex flags explained: g, i, m, s, u, y and d"
+keyword = "javascript regex tester"
+related_tool = "regex-tester"
+notes = "Each flag with a short example that runs in the browser; lastIndex pitfalls with g and y in test()/exec(). Point readers to try each example in the regex tester."
+
+[[topics]]
+title = "Regex for URL validation: practical patterns and when to use the URL constructor instead"
+keyword = "regex url validation"
+related_tool = "regex-tester"
+
+[[topics]]
+title = "Regex for IPv4 addresses: why the simple pattern accepts 999.999.999.999"
+keyword = "ipv4 regex"
+related_tool = "regex-tester"
+notes = "Naive \\d{1,3} pattern vs a 0-255 octet pattern; anchors; mention IPv6 is out of scope and suggest a library for it."
+
+[[topics]]
+title = "Regex for password rules with lookaheads (and why length matters more)"
+keyword = "password regex"
+related_tool = "regex-tester"
+notes = "Explain (?=...) lookaheads step by step. Note current guidance (NIST SP 800-63B) favours length over composition rules; keep it factual."
+
+[[topics]]
+title = "\"jwt expired\" error: what it means and how to handle it"
+keyword = "jwt expired"
+related_tool = "jwt-decoder"
+notes = "TokenExpiredError in jsonwebtoken, clock skew and clockTolerance, refresh-token flow at a high level. Do not repeat the exp-claim post; focus on the error and handling it."
+
+[[topics]]
+title = "UUID format explained: what each part of the 36 characters means"
+keyword = "uuid format"
+related_tool = "uuid-generator"
+notes = "8-4-4-4-12 hex layout, hyphens, the version digit and the variant bits, uppercase vs lowercase, the nil UUID. Do not compare v4 and v7 or discuss collisions: separate posts exist."
